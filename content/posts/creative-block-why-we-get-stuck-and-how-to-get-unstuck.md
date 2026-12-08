@@ -5,7 +5,7 @@ featuredImage: /uploads/From-Tangle-to-Bright-Idea.png
 date: 2026-12-09T00:00:00.000Z
 category: Research to Practice
 tags: []
-author: ''
+author: ares
 companionSlug: ''
 linkedInUrl: ''
 featured: false
