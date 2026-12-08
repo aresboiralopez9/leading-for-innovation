@@ -8,7 +8,7 @@ tags: []
 author: ares
 companionSlug: ''
 linkedInUrl: ''
-featured: false
+featured: true
 spanishContent: ''
 catalanContent: ''
 ---
