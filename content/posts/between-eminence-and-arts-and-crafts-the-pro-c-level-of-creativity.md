@@ -8,7 +8,7 @@ tags: []
 author: ares
 companionSlug: ''
 linkedInUrl: ''
-featured: true
+featured: false
 spanishContent: ''
 catalanContent: ''
 ---
@@ -73,13 +73,13 @@ And that distinction between experience and continued development matters. Simpl
 
 Not every one of those combinations has to reinvent a profession. Sometimes Pro-c creativity means making something that already exists meaningfully better. Sometimes it means applying an existing technique in an unexpected context. Sometimes it means connecting ideas that have traditionally been treated separately. Sometimes it means recognizing a problem that others have become accustomed to accepting. And occasionally, a professional pushes an idea so far forward that the contribution itself begins challenging the prevailing paradigm.
 
-That last possibility reveals something important about the boundaries between Pro-c and Big-C. Sometimes we don't know which one we are looking at yet. Big-C is partly a judgment that fields and history make about work after its consequences become visible. [Kaufman and Beghetto (2009)](https://journals.sagepub.com/doi/abs/10.1037/a0013688?__cf_chl_tk=r4_noYI4ZSJVtObmhisrmMQg2MNBKg1a1IpNJOfJy1Q-1794326993-1.0.1.1-1DmAnWpyNuazbhfsbFIAa7LUE8Qyw9M4_rVTfGmMIZk) themselves note how difficult it can be to identify the precise point at which someone transitions into Big-C. Halzen didn't wake up in October 2026 and suddenly become capable of Big-C creativity because a Nobel Prize was announced. 
+That last possibility reveals something important about the boundaries between Pro-c and Big-C. Sometimes we don't know which one we are looking at yet. Big-C is partly a judgment that fields and history make about work after its consequences become visible. [Kaufman and Beghetto (2009)](https://journals.sagepub.com/doi/abs/10.1037/a0013688?__cf_chl_tk=r4_noYI4ZSJVtObmhisrmMQg2MNBKg1a1IpNJOfJy1Q-1794326993-1.0.1.1-1DmAnWpyNuazbhfsbFIAa7LUE8Qyw9M4_rVTfGmMIZk) themselves note how difficult it can be to identify the precise point at which someone transitions into Big-C. Halzen didn't wake up in October 2026 and suddenly become capable of Big-C creativity because a Nobel Prize was announced.
 
 The work came first. The eminence came later.
 
 ## One Person Can Occupy More Than One C
 
-This brings us to another misconception the Four-C model helps correct. Reaching an eminent level of creativity does not mean that everything you subsequently produce is eminent. 
+This brings us to another misconception the Four-C model helps correct. Reaching an eminent level of creativity does not mean that everything you subsequently produce is eminent.
 
 A Nobel laureate doesn't wake up every morning producing historically significant ideas before breakfast. Even within their area of expertise, they may learn something new that is personally meaningful, solve a relatively ordinary problem, improve an existing method, or develop a strong professional idea that moves their work forward without transforming the field. The occasional Big-C contribution exists alongside plenty of creative activity at other levels.
 
