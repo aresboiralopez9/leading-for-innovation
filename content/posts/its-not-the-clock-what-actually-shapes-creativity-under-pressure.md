@@ -4,7 +4,9 @@ excerpt: 'Deadlines feel like they make or break creative work, but decades of r
 featuredImage: /uploads/Time Pressure to Creative Breakthrough.png
 date: 2026-10-27T23:00:00.000Z
 category: Research to Practice
-tags: []
+tags:
+  - Innovation Culture
+  - Motivation
 author: sam
 companionSlug: ''
 linkedInUrl: ''
