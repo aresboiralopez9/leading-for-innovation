@@ -5,10 +5,10 @@ initials: S
 color: bg-lfi-green
 photo: /uploads/headshot.jpg
 linkedInUrl: 'https://www.linkedin.com/in/samantha-england-phd-9a614b149/'
-bio: 'Sam holds a Ph.D. in Industrial-Organizational Psychology from the University of Oklahoma, where she specialized in creativity and innovation. She works as an Innovation Program Manager at a human capital consulting firm, leading a team that delivers customized innovation support to federal clients. Outside of work, she can be found reading science fiction and fantasy, spending time with family and friends, or cuddling her pug, Petunia.'
+bio: 'Sam holds a Ph.D. in Industrial Organizational Psychology from the University of Oklahoma, where she specialized in creativity and innovation. She works as an Engagement Manager at a human capital consulting firm, leading a team that delivers customized innovation support to federal clients. Outside of work, she can be found reading science fiction and fantasy, spending time with family and friends, or cuddling her pug, Petunia.'
 ---
 
-Sam is an industrial-organizational psychologist working as an Innovation Program Manager at a human capital consulting firm. Originally from New Jersey, she is now based in Philadelphia, Pennsylvania.
+Sam is an Industrial Organizational psychologist working as an Engagement Manager at a human capital consulting firm. Originally from New Jersey, she is now based in Philadelphia, Pennsylvania.
 
 Sam holds a B.S. from Pennsylvania State University and a M.S. and Ph.D. from the University of Oklahoma, where she specialized in the study of creativity and innovation. In addition to publishing research on the topic, she brings deep experience translating that expertise into applied practice.
 
