@@ -4,7 +4,9 @@ excerpt: 'Innovations have lives, and the most talked-about drug class in the wo
 featuredImage: /uploads/GLP 1 Innovation Post Image.png
 date: 2026-09-29T23:00:00.000Z
 category: Innovation Spotlight
-tags: []
+tags:
+  - Innovation Strategy
+  - Creative Process
 author: sam
 companionSlug: ''
 linkedInUrl: ''
