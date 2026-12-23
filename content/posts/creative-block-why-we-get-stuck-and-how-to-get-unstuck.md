@@ -4,7 +4,8 @@ excerpt: 'Feeling creatively stuck? The problem might not be a lack of ideas. Fr
 featuredImage: /uploads/From-Tangle-to-Bright-Idea.png
 date: 2026-12-09T00:00:00.000Z
 category: Research to Practice
-tags: []
+tags:
+  - Creative Process
 author: ares
 companionSlug: ''
 linkedInUrl: ''
@@ -97,6 +98,6 @@ So, when someone on your team says, “*I just don't have any ideas*,” help th
 
 These aren't arbitrary brainstorming prompts. They reflect the underlying processes identified in research on creative problem-solving. This is perhaps the most liberating lesson of all. You don't have to feel inspired to start being creative. Creativity isn't only the moment when the solution appears. It is also the work that comes before it: asking a better question, finding another piece of information, making a connection you hadn't made before, trying something, realizing it doesn't work, and trying again.
 
-So the next time you or someone on your team says, “*I'm creatively blocked*,” don't immediately prescribe another brainstorming session. Ask a better question: **What is keeping us stuck? **If you're returning to the same ideas, create distance and explore somewhere different. If frustration is taking over, lower the pressure and make room for imperfect thinking. And if you're waiting for inspiration, stop waiting and return to the process.
+So the next time you or someone on your team says, “*I'm creatively blocked*,” don't immediately prescribe another brainstorming session. Ask a better question: \*\*What is keeping us stuck? \*\*If you're returning to the same ideas, create distance and explore somewhere different. If frustration is taking over, lower the pressure and make room for imperfect thinking. And if you're waiting for inspiration, stop waiting and return to the process.
 
 Creative block may feel like one problem. But getting unstuck begins with understanding how you're stuck.
