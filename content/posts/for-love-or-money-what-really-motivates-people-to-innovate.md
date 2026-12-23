@@ -4,7 +4,9 @@ excerpt: 'Are people driven to innovate by love of the work or by what they get 
 featuredImage: '/uploads/A-single-bulb,-two-flowing-currents.png'
 date: 2026-12-23T00:00:00.000Z
 category: Debate
-tags: []
+tags:
+  - Motivation
+  - Innovation Culture
 author: sam
 companionSlug: ''
 linkedInUrl: ''
