@@ -4,11 +4,15 @@ excerpt: 'Decades of research contradict three common beliefs about creativity: 
 featuredImage: /uploads/Designer.png
 date: 2026-09-01T12:14:15.307Z
 category: Myth Buster
-tags: []
+tags:
+  - Creativity and Innovation Basics
+  - Developing Creativity
 author: sam
 companionSlug: ''
 linkedInUrl: ''
 featured: false
+spanishContent: ''
+catalanContent: ''
 ---
 
 Picture a team meeting where someone floats the question everyone dreads: "We need some fresh ideas here. Who's got something?" Watch what happens. A few people glance at the one colleague with the reputation for being creative. Everyone else looks at their laptops. Later, in the hallway, someone will say it out loud: "I'm just not creative." **Maybe you've said it yourself. Maybe you believe it.**
