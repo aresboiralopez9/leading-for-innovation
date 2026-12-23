@@ -4,7 +4,9 @@ excerpt: 'We say we value creativity, yet we often resist the very originality w
 featuredImage: /uploads/Origami-Bulb-Among-Hanging-Lights.png
 date: 2026-11-25T00:00:00.000Z
 category: Myth Buster
-tags: []
+tags:
+  - Idea Evaluation
+  - Innovation Culture
 author: sam
 companionSlug: ''
 linkedInUrl: ''
