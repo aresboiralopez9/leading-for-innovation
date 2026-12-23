@@ -4,11 +4,14 @@ excerpt: 'We think we’re pretty good at spotting great ideas, but research sug
 featuredImage: /uploads/Designer (1).png
 date: 2026-09-16T01:06:06.775Z
 category: Hot Takes
-tags: []
+tags:
+  - Idea Evaluation
 author: ares
 companionSlug: ''
 linkedInUrl: ''
 featured: false
+spanishContent: ''
+catalanContent: ''
 ---
 
 History has shown us that even very smart people can struggle to recognize the potential of a great idea. Research suggests there are several reasons why we struggle to recognize great ideas when we see them.
