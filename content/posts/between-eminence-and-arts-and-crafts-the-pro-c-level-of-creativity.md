@@ -4,7 +4,9 @@ excerpt: 'Not every creative idea needs to change the world. In fact, much of th
 featuredImage: /uploads/Hiking%20Toward%20Bright%20Ideas.png
 date: 2026-11-12T00:00:00.000Z
 category: Research to Practice
-tags: []
+tags:
+  - Developing Creativity
+  - Creativity and Innovation Basics
 author: ares
 companionSlug: ''
 linkedInUrl: ''
