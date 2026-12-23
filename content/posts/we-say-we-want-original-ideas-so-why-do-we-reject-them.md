@@ -8,7 +8,7 @@ tags: []
 author: sam
 companionSlug: ''
 linkedInUrl: ''
-featured: true
+featured: false
 spanishContent: ''
 catalanContent: ''
 ---
