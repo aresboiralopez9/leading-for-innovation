@@ -6,7 +6,7 @@ date: 2026-10-13T23:00:00.000Z
 category: Hot Takes
 tags:
   - AI
-  - Technology
+  - Innovation Strategy
 author: ares
 companionSlug: ''
 linkedInUrl: ''
