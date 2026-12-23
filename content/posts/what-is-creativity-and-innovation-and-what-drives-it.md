@@ -5,14 +5,14 @@ featuredImage: '/uploads/ChatGPT%20Image%20Sep%2010,%202026,%2004_09_09%20PM.png
 date: 2026-08-18T22:31:53.872Z
 category: Research to Practice
 tags:
-  - Foundations
-  - Process
+  - Creativity and Innovation Basics
+  - Creative Process
 author: ares
 linkedInUrl: ''
 featured: false
 spanishTitle: De las ideas a la innovación
 spanishExcerpt: 'Este artículo explica la diferencia entre creatividad e innovación y por qué es importante que quienes lideran equipos comprendan esta distinción. Muestra cómo se puede fortalecer el pensamiento creativo mediante un proceso estructurado y cómo los equipos, el liderazgo y el clima organizacional influyen en que las ideas lleguen a convertirse en innovaciones.'
-spanishContent: |-
+spanishContent: |
   No es casualidad que empresas como Alphabet, Microsoft, Apple, Amazon, Capital One, JPMorgan Chase y NVIDIA aparezcan tanto en la lista Forbes' America's Best Companies (Schwarz y Newman, 2025) como en la de Fortune's Most Innovative Companies (Fortune Media IP Limited, 2026). La creatividad y la innovación están directamente relacionadas con el crecimiento de las ventas, la ventaja competitiva y la supervivencia a largo plazo. Las organizaciones que mejoran continuamente sus productos, servicios y formas de trabajar tienen muchas menos probabilidades de quedarse obsoletas (Acar et al., 2019; Reiter-Palmon y Dredge, 2021).
 
   Esto no resulta especialmente sorprendente. Sin embargo, merece la pena preguntarse qué significa realmente ser creativo, qué significa ser innovador y qué papel desempeña la creatividad en todo esto. Estas palabras aparecen constantemente en documentos estratégicos, presentaciones de liderazgo, descripciones de puestos de trabajo y declaraciones de misión. Se han vuelto tan habituales que, a menudo, funcionan más como palabras de moda que como conceptos claramente definidos. Sin embargo, comprender la diferencia es importante, especialmente para quienes dirigen equipos y tienen la responsabilidad de mejorar su forma de trabajar, tomar mejores decisiones sobre las ideas creativas y fortalecer su propio pensamiento creativo.
@@ -54,7 +54,7 @@ spanishContent: |-
 
   Las dinámicas de equipo influyen en que las personas se sientan lo suficientemente seguras como para compartir sus ideas desde el principio (p. ej., Reiter-Palmon, Wigert y de Vreede, 2012). Si los empleados esperan recibir críticas, que sus ideas sean descartadas o pasar vergüenza, muchas de ellas nunca llegarán a expresarse (Sacramento et al., 2023). El liderazgo es igual de importante (p. ej., van Knippenberg, 2017). ¿Descartarás una idea porque te parece arriesgada o poco familiar? ¿O ayudarás a perfeccionarla, la defenderás ante la alta dirección, eliminarás obstáculos y conseguirás los recursos necesarios para ponerla a prueba? La cultura y el clima organizacional también desempeñan un papel esencial (p. ej., Hunter, Bedell y Mumford, 2007). ¿La organización recompensa realmente la innovación o simplemente habla de lo mucho que la valora? ¿Da prioridad a contratar y desarrollar personas creativas y con diversidad cognitiva? ¿Presta atención a los cambios de su entorno para poder anticiparse en lugar de reaccionar constantemente?
 
-  Cada una de estas preguntas merece un análisis en profundidad y, sí, las exploraremos en futuras publicaciones. Si hay algún tema que te interese especialmente, ya sea cómo ser más creativo, fomentar la creatividad en los equipos, liderar la innovación, construir culturas que la favorezcan o mejorar la evaluación de ideas, háznoslo saber escribiéndonos a leadingforinnovation@gmail.com.
+  Cada una de estas preguntas merece un análisis en profundidad y, sí, las exploraremos en futuras publicaciones. Si hay algún tema que te interese especialmente, ya sea cómo ser más creativo, fomentar la creatividad en los equipos, liderar la innovación, construir culturas que la favorezcan o mejorar la evaluación de ideas, háznoslo saber escribiéndonos a [leadingforinnovation@gmail.com](mailto:leadingforinnovation@gmail.com).
 
   Una última reflexión
   La creatividad y la innovación no son lo mismo. La creatividad es una condición necesaria para la innovación, pero es solo el principio. La innovación depende de lo que sucede después de generar una idea. Que esa idea se convierta en un mejor producto, servicio o proceso depende en gran medida del entorno que se construya a su alrededor.
@@ -62,6 +62,7 @@ spanishContent: |-
   Quienes lideran equipos desempeñan un papel fundamental en la creación de ese entorno. Al fomentar la generación de ideas, facilitar una evaluación reflexiva, defender las ideas prometedoras y ayudar a los equipos a conseguir los recursos necesarios para experimentar y mejorar, transforman la creatividad de momentos aislados en innovación sostenida. Pero eso es solo una parte de la historia. Esos mismos conocimientos también ayudan a quienes dirigen equipos a convertirse en mejores pensadores creativos. Mejoran su capacidad para definir problemas, generar alternativas, evaluar posibilidades y tomar decisiones en situaciones de incertidumbre.
 
   Los líderes más eficaces no se limitan a fomentar la creatividad en los demás. Comprenden suficientemente bien cómo funciona la creatividad como para aplicarla a su propia forma de pensar y construir sistemas, equipos y culturas capaces de transformar las ideas en innovación.
+catalanContent: ''
 ---
 
 It’s no coincidence that companies like Alphabet, Microsoft, Apple, Amazon, Capital One, JPMorgan Chase, and NVIDIA show up on both **Forbes' America's Best Companies** ([Schwarz & Newman, 2025](https://www.forbes.com/lists/best-companies/)) and **Fortune's Most Innovative Companies** ([Fortune Media IP Limited, 2026](https://fortune.com/ranking/americas-most-innovative-companies/)). Creativity and innovation are directly tied to sales growth, competitive advantage, and long-term survival. Organizations that continuously improve their products, services, and ways of working are far less likely to become obsolete ([Acar et al., 2019](https://journals.sagepub.com/doi/abs/10.1177/0149206318805832); [Reiter-Palmon & Dredge, 2021](https://books.google.es/books?hl=en\&lr=\&id=4h1QEAAAQBAJ\&oi=fnd\&pg=PA460\&dq=long-term+survival+and+innovation+Reiter+Palmon\&ots=vKXlCh408O\&sig=DbUoR5mzGgmpIMSdW8tyZKKvolM#v=onepage\&q\&f=false)).
