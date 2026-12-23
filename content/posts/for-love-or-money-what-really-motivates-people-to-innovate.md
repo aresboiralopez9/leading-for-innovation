@@ -2,7 +2,7 @@
 title: For Love or Money? What Really Motivates People to Innovate
 excerpt: 'Are people driven to innovate by love of the work or by what they get in return? Researchers have debated this question for decades, but the answer may have less to do with which type of motivation is better and more to do with what we''re trying to motivate, when, and how.'
 featuredImage: '/uploads/A-single-bulb,-two-flowing-currents.png'
-date: 2026-01-01T00:00:00.000Z
+date: 2026-12-31T00:00:00.000Z
 category: Debate
 tags: []
 author: sam
