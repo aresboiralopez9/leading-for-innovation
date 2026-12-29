@@ -30,6 +30,10 @@ import type {
   Metadata,
 } from 'next'
 
+// ---------------------------------------------
+// Types
+// ---------------------------------------------
+
 interface Props {
   params: {
     slug: string
@@ -40,6 +44,10 @@ interface Props {
   }
 }
 
+// ---------------------------------------------
+// Static routes
+// ---------------------------------------------
+
 export async function generateStaticParams() {
   return getAllPostSlugs().map(
     (slug) => ({
@@ -47,6 +55,10 @@ export async function generateStaticParams() {
     })
   )
 }
+
+// ---------------------------------------------
+// Language helpers
+// ---------------------------------------------
 
 function getLanguage(
   lang?: string
@@ -63,53 +75,79 @@ function getLanguage(
 }
 
 function hasRichTextContent(
-  content: any
+  content: unknown
 ): boolean {
   if (!content) {
     return false
   }
 
-  if (
-    typeof content === 'object' &&
-    Array.isArray(
-      content.children
-    )
-  ) {
-    return (
-      content.children.length >
-      0
-    )
+  if (typeof content === 'string') {
+    return content.trim().length > 0
   }
 
-  return Boolean(content)
+  if (
+    typeof content === 'object' &&
+    content !== null &&
+    'children' in content &&
+    Array.isArray(content.children)
+  ) {
+    return content.children.length > 0
+  }
+
+  return false
 }
+
+function hasTranslatedContent(
+  html: string,
+  richText: unknown
+): boolean {
+  return (
+    html.trim().length > 0 ||
+    hasRichTextContent(richText)
+  )
+}
+
+// ---------------------------------------------
+// Metadata
+// ---------------------------------------------
 
 export async function generateMetadata({
   params,
   searchParams,
 }: Props): Promise<Metadata> {
-  const post =
-    await getPost(
-      params.slug
-    )
+  const post = await getPost(
+    params.slug
+  )
 
   if (!post) {
     return {}
   }
 
-  const language =
+  const requestedLanguage =
     getLanguage(
       searchParams?.lang
     )
 
+  const hasSpanish =
+    Boolean(post.spanishTitle) &&
+    hasTranslatedContent(
+      post.spanishContentHtml,
+      post.spanishContent
+    )
+
+  const hasCatalan =
+    Boolean(post.catalanTitle) &&
+    hasTranslatedContent(
+      post.catalanContentHtml,
+      post.catalanContent
+    )
+
   if (
-    language === 'es' &&
-    post.spanishTitle
+    requestedLanguage === 'es' &&
+    hasSpanish
   ) {
     return {
-      title:
-        post.spanishTitle,
-
+      title: post.spanishTitle,
       description:
         post.spanishExcerpt ||
         post.excerpt,
@@ -117,13 +155,11 @@ export async function generateMetadata({
   }
 
   if (
-    language === 'ca' &&
-    post.catalanTitle
+    requestedLanguage === 'ca' &&
+    hasCatalan
   ) {
     return {
-      title:
-        post.catalanTitle,
-
+      title: post.catalanTitle,
       description:
         post.catalanExcerpt ||
         post.excerpt,
@@ -136,81 +172,76 @@ export async function generateMetadata({
   }
 }
 
+// ---------------------------------------------
+// Blog post page
+// ---------------------------------------------
+
 export default async function PostPage({
   params,
   searchParams,
 }: Props) {
-  const post =
-    await getPost(
-      params.slug
-    )
+  const post = await getPost(
+    params.slug
+  )
 
   if (!post) {
     notFound()
   }
 
+  // Check which translations are available
+
   const hasSpanish =
-    Boolean(
-      post.spanishTitle
-    ) &&
-    hasRichTextContent(
+    Boolean(post.spanishTitle) &&
+    hasTranslatedContent(
+      post.spanishContentHtml,
       post.spanishContent
     )
 
   const hasCatalan =
-    Boolean(
-      post.catalanTitle
-    ) &&
-    hasRichTextContent(
+    Boolean(post.catalanTitle) &&
+    hasTranslatedContent(
+      post.catalanContentHtml,
       post.catalanContent
     )
+
+  // Determine requested language
 
   const requestedLanguage =
     getLanguage(
       searchParams?.lang
     )
 
-  let language:
-    PostLanguage = 'en'
+  let language: PostLanguage = 'en'
 
   if (
-    requestedLanguage ===
-      'es' &&
+    requestedLanguage === 'es' &&
     hasSpanish
   ) {
     language = 'es'
   }
 
   if (
-    requestedLanguage ===
-      'ca' &&
+    requestedLanguage === 'ca' &&
     hasCatalan
   ) {
     language = 'ca'
   }
 
-  let title =
-    post.title
+  // Determine displayed title and excerpt
 
-  let excerpt =
-    post.excerpt
+  let title = post.title
+  let excerpt = post.excerpt
 
-  if (
-    language === 'es'
-  ) {
-    title =
-      post.spanishTitle
+  if (language === 'es') {
+    title = post.spanishTitle
 
     excerpt =
       post.spanishExcerpt ||
       post.excerpt
   }
 
-  if (
-    language === 'ca'
-  ) {
-    title =
-      post.catalanTitle
+  if (language === 'ca') {
+    title = post.catalanTitle
 
     excerpt =
       post.catalanExcerpt ||
@@ -220,6 +251,8 @@ export default async function PostPage({
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
       <div className="max-w-2xl mx-auto">
+
+        {/* Breadcrumb navigation */}
 
         <nav className="flex items-center gap-2 text-xs text-ink-subtle dark:text-gray-500 mb-10">
 
@@ -247,8 +280,9 @@ export default async function PostPage({
 
         </nav>
 
-        {(hasSpanish ||
-          hasCatalan) && (
+        {/* Language selector */}
+
+        {(hasSpanish || hasCatalan) && (
           <div className="mb-8 flex flex-wrap items-center gap-2">
 
             <Link
@@ -266,8 +300,7 @@ export default async function PostPage({
               <Link
                 href={`/blog/${post.slug}?lang=es`}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
-                  language ===
-                  'es'
+                  language === 'es'
                     ? 'bg-lfi-blue text-white'
                     : 'bg-gray-100 text-ink-muted hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
                 }`}
@@ -280,8 +313,7 @@ export default async function PostPage({
               <Link
                 href={`/blog/${post.slug}?lang=ca`}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
-                  language ===
-                  'ca'
+                  language === 'ca'
                     ? 'bg-lfi-blue text-white'
                     : 'bg-gray-100 text-ink-muted hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
                 }`}
@@ -292,6 +324,8 @@ export default async function PostPage({
 
           </div>
         )}
+
+        {/* Article header */}
 
         <header className="mb-10">
 
@@ -312,27 +346,21 @@ export default async function PostPage({
           {post.author && (
             <div className="mb-6">
               <Byline
-                authorId={
-                  post.author
-                }
+                authorId={post.author}
                 size="md"
               />
             </div>
           )}
+
+          {/* Article metadata */}
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 py-4 border-y border-gray-200 dark:border-gray-800 text-sm text-ink-muted dark:text-gray-400">
 
             <div className="flex items-center gap-1.5">
               <CalendarIcon />
 
-              <time
-                dateTime={
-                  post.date
-                }
-              >
-                {formatDate(
-                  post.date
-                )}
+              <time dateTime={post.date}>
+                {formatDate(post.date)}
               </time>
             </div>
 
@@ -340,28 +368,25 @@ export default async function PostPage({
               <ClockIcon />
 
               <span>
-                {
-                  post.readingTime
-                }{' '}
-                min read
+                {post.readingTime} min read
               </span>
             </div>
 
             <div className="flex flex-wrap gap-1.5 mt-1">
-              {post.tags.map(
-                (tag) => (
-                  <span
-                    key={tag}
-                    className="tag-pill"
-                  >
-                    {tag}
-                  </span>
-                )
-              )}
+              {post.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="tag-pill"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
 
           </div>
         </header>
+
+        {/* Featured image */}
 
         {post.featuredImage && (
           <div className="mb-12 overflow-hidden rounded-2xl">
@@ -369,9 +394,7 @@ export default async function PostPage({
             <div className="relative aspect-[16/8.5] w-full">
 
               <Image
-                src={
-                  post.featuredImage
-                }
+                src={post.featuredImage}
                 alt={title}
                 fill
                 priority
@@ -382,6 +405,8 @@ export default async function PostPage({
             </div>
           </div>
         )}
+
+        {/* Article body */}
 
         <div
           className="prose prose-lg dark:prose-dark max-w-none
@@ -396,43 +421,59 @@ export default async function PostPage({
             prose-a:text-brand-600 dark:prose-a:text-brand-400"
         >
 
-          {language ===
-            'en' && (
+          {/* English */}
+
+          {language === 'en' && (
             <div
               dangerouslySetInnerHTML={{
-                __html:
-                  post.contentHtml,
+                __html: post.contentHtml,
               }}
             />
           )}
 
-          {language ===
-            'es' && (
-            <TranslatedRichText
-              content={
-                post.spanishContent
-              }
-            />
+          {/* Spanish */}
+
+          {language === 'es' && (
+            post.spanishContentHtml ? (
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: post.spanishContentHtml,
+                }}
+              />
+            ) : (
+              <TranslatedRichText
+                content={post.spanishContent}
+              />
+            )
           )}
 
-          {language ===
-            'ca' && (
-            <TranslatedRichText
-              content={
-                post.catalanContent
-              }
-            />
+          {/* Catalan */}
+
+          {language === 'ca' && (
+            post.catalanContentHtml ? (
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: post.catalanContentHtml,
+                }}
+              />
+            ) : (
+              <TranslatedRichText
+                content={post.catalanContent}
+              />
+            )
           )}
 
         </div>
 
+        {/* Companion article */}
+
         {post.companionSlug && (
           <CompanionPiece
-            slug={
-              post.companionSlug
-            }
+            slug={post.companionSlug}
           />
         )}
+
+        {/* Sharing section */}
 
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
 
@@ -466,6 +507,10 @@ export default async function PostPage({
     </div>
   )
 }
+
+// ---------------------------------------------
+// Calendar icon
+// ---------------------------------------------
 
 function CalendarIcon() {
   return (
@@ -509,6 +554,10 @@ function CalendarIcon() {
     </svg>
   )
 }
+
+// ---------------------------------------------
+// Clock icon
+// ---------------------------------------------
 
 function ClockIcon() {
   return (
