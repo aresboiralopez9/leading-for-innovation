@@ -4,7 +4,11 @@ import matter from 'gray-matter'
 import { remark } from 'remark'
 import html from 'remark-html'
 
-const postsDirectory = path.join(process.cwd(), 'content', 'posts')
+const postsDirectory = path.join(
+  process.cwd(),
+  'content',
+  'posts'
+)
 
 export type PostLanguage = 'en' | 'es' | 'ca'
 
@@ -34,9 +38,18 @@ export interface PostMeta {
 export interface Post extends PostMeta {
   content: string
   contentHtml: string
+
+  spanishContentHtml: string
+  catalanContentHtml: string
 }
 
-function calculateReadingTime(content: string): number {
+// ---------------------------------------------
+// Reading time
+// ---------------------------------------------
+
+function calculateReadingTime(
+  content: string
+): number {
   const wordsPerMinute = 250
 
   const words = content
@@ -46,11 +59,19 @@ function calculateReadingTime(content: string): number {
 
   return Math.max(
     1,
-    Math.ceil(words.length / wordsPerMinute)
+    Math.ceil(
+      words.length / wordsPerMinute
+    )
   )
 }
 
-function getPostFilePath(slug: string): string | null {
+// ---------------------------------------------
+// File handling
+// ---------------------------------------------
+
+function getPostFilePath(
+  slug: string
+): string | null {
   const mdPath = path.join(
     postsDirectory,
     `${slug}.md`
@@ -61,13 +82,24 @@ function getPostFilePath(slug: string): string | null {
     `${slug}.mdx`
   )
 
-  if (fs.existsSync(mdPath)) return mdPath
-  if (fs.existsSync(mdxPath)) return mdxPath
+  if (fs.existsSync(mdPath)) {
+    return mdPath
+  }
+
+  if (fs.existsSync(mdxPath)) {
+    return mdxPath
+  }
 
   return null
 }
 
-function normalizeTags(tags: unknown): string[] {
+// ---------------------------------------------
+// Normalization helpers
+// ---------------------------------------------
+
+function normalizeTags(
+  tags: unknown
+): string[] {
   if (!tags) return []
 
   if (Array.isArray(tags)) {
@@ -84,7 +116,9 @@ function normalizeTags(tags: unknown): string[] {
   return []
 }
 
-function normalizeDate(date: unknown): string {
+function normalizeDate(
+  date: unknown
+): string {
   if (!date) return ''
 
   if (date instanceof Date) {
@@ -118,8 +152,50 @@ function normalizeRichText(
   return value
 }
 
+// ---------------------------------------------
+// Markdown conversion
+// ---------------------------------------------
+
+async function markdownToHtml(
+  content: string
+): Promise<string> {
+  if (!content.trim()) {
+    return ''
+  }
+
+  const processed = await remark()
+    .use(html)
+    .process(content)
+
+  return processed.toString()
+}
+
+// Convert translated content when it is
+// stored as a Markdown string.
+//
+// Structured TinaCMS rich-text objects are
+// preserved in the original PostMeta fields.
+
+async function translatedContentToHtml(
+  content: unknown
+): Promise<string> {
+  if (
+    typeof content !== 'string'
+  ) {
+    return ''
+  }
+
+  return markdownToHtml(content)
+}
+
+// ---------------------------------------------
+// Get all post slugs
+// ---------------------------------------------
+
 export function getAllPostSlugs(): string[] {
-  if (!fs.existsSync(postsDirectory)) {
+  if (
+    !fs.existsSync(postsDirectory)
+  ) {
     return []
   }
 
@@ -135,6 +211,10 @@ export function getAllPostSlugs(): string[] {
         file.replace(/\.mdx?$/, '')
     )
 }
+
+// ---------------------------------------------
+// Get post metadata
+// ---------------------------------------------
 
 export function getPostMeta(
   slug: string
@@ -240,6 +320,10 @@ export function getPostMeta(
   }
 }
 
+// ---------------------------------------------
+// Get all posts
+// ---------------------------------------------
+
 export function getAllPosts(): PostMeta[] {
   const posts =
     getAllPostSlugs()
@@ -262,12 +346,20 @@ export function getAllPosts(): PostMeta[] {
   )
 }
 
+// ---------------------------------------------
+// Featured posts
+// ---------------------------------------------
+
 export function getFeaturedPosts(): PostMeta[] {
   return getAllPosts().filter(
     (post) =>
       post.featured
   )
 }
+
+// ---------------------------------------------
+// Posts by category
+// ---------------------------------------------
 
 export function getPostsByCategory(
   category: string
@@ -278,6 +370,10 @@ export function getPostsByCategory(
       category.toLowerCase()
   )
 }
+
+// ---------------------------------------------
+// Categories
+// ---------------------------------------------
 
 export function getAllCategories(): string[] {
   return Array.from(
@@ -290,6 +386,10 @@ export function getAllCategories(): string[] {
   ).sort()
 }
 
+// ---------------------------------------------
+// Tags
+// ---------------------------------------------
+
 export function getAllTags(): string[] {
   return Array.from(
     new Set(
@@ -300,6 +400,10 @@ export function getAllTags(): string[] {
     )
   ).sort()
 }
+
+// ---------------------------------------------
+// Companion posts
+// ---------------------------------------------
 
 export function getCompanionPost(
   post: PostMeta
@@ -312,6 +416,10 @@ export function getCompanionPost(
     post.companionSlug
   )
 }
+
+// ---------------------------------------------
+// Get full post
+// ---------------------------------------------
 
 export async function getPost(
   slug: string
@@ -334,13 +442,36 @@ export async function getPost(
       content,
     } = matter(raw)
 
-    const processed =
-      await remark()
-        .use(html)
-        .process(content)
+    // English content
 
     const contentHtml =
-      processed.toString()
+      await markdownToHtml(
+        content
+      )
+
+    // Original translated content
+
+    const spanishContent =
+      normalizeRichText(
+        data.spanishContent
+      )
+
+    const catalanContent =
+      normalizeRichText(
+        data.catalanContent
+      )
+
+    // Converted translated content
+
+    const spanishContentHtml =
+      await translatedContentToHtml(
+        spanishContent
+      )
+
+    const catalanContentHtml =
+      await translatedContentToHtml(
+        catalanContent
+      )
 
     return {
       slug,
@@ -402,10 +533,7 @@ export async function getPost(
           data.spanishExcerpt
         ),
 
-      spanishContent:
-        normalizeRichText(
-          data.spanishContent
-        ),
+      spanishContent,
 
       catalanTitle:
         normalizeString(
@@ -417,13 +545,13 @@ export async function getPost(
           data.catalanExcerpt
         ),
 
-      catalanContent:
-        normalizeRichText(
-          data.catalanContent
-        ),
+      catalanContent,
 
       content,
       contentHtml,
+
+      spanishContentHtml,
+      catalanContentHtml,
     }
   } catch {
     return null
